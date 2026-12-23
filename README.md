@@ -190,6 +190,18 @@ vercel --prod
 
 Add environment variables in the Vercel dashboard after deployment.
 
+### Keeping Supabase Active
+
+Supabase free-tier projects pause after a week without database activity. Two scheduled GitHub Actions workflows keep the project awake:
+
+- **`.github/workflows/keep-supabase-alive.yml`** — pings `GET /api/heartbeat` every 12 hours. The route runs a lightweight query against `app_settings` with the service role key, so Supabase registers database activity.
+- **`.github/workflows/keepalive.yml`** — pushes an empty commit on the 1st of each month so GitHub does not auto-disable the scheduled workflow after 60 days of repository inactivity.
+
+Configuration:
+
+- **`SITE_URL`** (optional) — base URL of the deployed site, set under **Settings → Secrets and variables → Actions**. Defaults to `https://ksk-enterprise.vercel.app` when the secret is not set.
+- The keepalive workflow pushes with the default `GITHUB_TOKEN`, so enable **Read and write permissions** under **Settings → Actions → General → Workflow permissions**.
+
 ---
 
 ## Project Structure
