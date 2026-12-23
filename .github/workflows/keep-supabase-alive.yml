@@ -1,0 +1,35 @@
+name: Keep Supabase Alive
+
+# Supabase free-tier projects pause after ~7 days without database activity.
+# This workflow pings the deployed /api/heartbeat route every 12 hours, which
+# runs a lightweight read query against Supabase so the project stays active.
+
+on:
+  schedule:
+    # Every 12 hours (00:00 and 12:00 UTC).
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: Ping heartbeat endpoint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping /api/heartbeat
+        env:
+          SITE_URL: ${{ secrets.SITE_URL || 'https://ksk-enterprise.vercel.app' }}
+        run: |
+          # Normalise: strip any trailing slash so we never build a double slash.
+          BASE="${SITE_URL%/}"
+          URL="${BASE}/api/heartbeat"
+          echo "Pinging ${URL}"
+          curl --fail --silent --show-error \
+            --max-time 30 \
+            --retry 3 --retry-delay 5 --retry-connrefused \
+            "${URL}"
+          echo
+          echo "Supabase heartbeat succeeded."
