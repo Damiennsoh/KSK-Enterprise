@@ -3,6 +3,7 @@ import { BusinessCards } from "@/components/home/BusinessCards"
 import { FeaturedProducts } from "@/components/home/FeaturedProducts"
 import { WhyChooseUs } from "@/components/home/WhyChooseUs"
 import { ContactCTA } from "@/components/home/ContactCTA"
+import { Footer } from "@/components/layout/Footer"
 import { createClient } from "@/lib/supabase/server"
 
 export default async function HomePage() {
@@ -26,6 +27,7 @@ export default async function HomePage() {
       <BusinessCards />
       <WhyChooseUs />
       <ContactCTA />
+      <Footer />
     </>
   )
 }

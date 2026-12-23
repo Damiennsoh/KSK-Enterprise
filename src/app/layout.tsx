@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import "./globals.css"
 import { Header } from "@/components/layout/Header"
-import { Footer } from "@/components/layout/Footer"
 import { CartProvider } from "@/context/CartContext"
 
 export const metadata: Metadata = {
@@ -39,7 +38,6 @@ export default function RootLayout({
         <CartProvider>
           <Header />
           <main className="flex-1">{children}</main>
-          <Footer />
         </CartProvider>
       </body>
     </html>
